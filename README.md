@@ -71,20 +71,36 @@ $$\nabla_{\mathbf{W}} J(\mathbf{W}) = \frac{1}{m} \mathbf{X}_{\text{bias}}^{\top
 
 ---
 
-##  4. Sơ đồ thuật toán (Algorithm Flow)
+## 🔄 4. Sơ đồ thuật toán (Algorithm Flow)
 
 Quy trình xử lý dữ liệu, tối ưu siêu tham số và huấn luyện mô hình được thiết kế khép kín theo 6 giai đoạn chuẩn Học máy:
 
 ```mermaid
 flowchart TD
-    A["1. Dữ liệu gốc UCI (150 mẫu × 4 đặc trưng)<br/>Setosa (50) | Versicolor (50) | Virginica (50)"] --> B["2. Chia tập phân tầng 8:2 (SEED = 42)<br/>120 mẫu Train (40/loài) & 30 mẫu Test (10/loài)"]
-    B --> C["3. Tiền xử lý ma trận (Chống rò rỉ dữ liệu)<br/>• Chuẩn hóa Z-score: Fit (μ, σ) chỉ trên Train<br/>• Chèn cột bias = 1 → X_bias (120×5)<br/>• Mã hóa nhãn One-Hot → Y (120×3)"]
-    C --> D["4. Chọn Learning Rate bằng 5-Fold CV<br/>• Quét 10 mức lr ∈ {0.01 ... 5} (300 epochs)<br/>• Biên an toàn 1.02× → Chốt lr = 2"]
-    D --> E["5. Vòng lặp huấn luyện Gradient Descent (300 epochs)<br/>[Khởi tạo W = 0] → [Z = X_bias·W] → [Ŷ = softmax(Z)]<br/>→ [Tính Loss J(W)] → [W ← W - lr·∇J(W)]"]
-    E --> F["6. Đánh giá độc lập & Dự đoán mẫu mới<br/>• Đối chiếu nghiệm với scikit-learn (L-BFGS)<br/>• Đánh giá trên 30 mẫu Test & Suy luận New Data"]
-```
+    A["1. Dữ liệu gốc UCI (bezdekIris.data)
+    150 mẫu × 4 đặc trưng hình thái
+    Setosa (50) | Versicolor (50) | Virginica (50)"] --> B["2. Chia tập phân tầng 8:2 (SEED = 42)
+    120 mẫu Train (40/loài) & 30 mẫu Test (10/loài)"]
 
----
+    B --> C["3. Tiền xử lý ma trận (Chống rò rỉ dữ liệu)
+    • Chuẩn hóa Z-score: Fit (μ, σ) chỉ trên Train
+    • Chèn cột bias = 1 → X_bias (120 × 5)
+    • Mã hóa One-Hot → Y (120 × 3)"]
+
+    C --> D["4. Tìm Learning Rate bằng 5-Fold CV
+    • Quét 10 mức lr ∈ {0.01 ... 5} trong 300 epochs
+    • Quy tắc biên an toàn 1.02× → Chốt lr = 2"]
+
+    D --> E["5. Huấn luyện Gradient Descent (300 epochs)
+    • Khởi tạo ma trận trọng số W = 0 (5 × 3)
+    • Lan truyền thẳng: Ŷ = softmax(X_bias · W)
+    • Cập nhật: W ← W - lr · (1/m) · X_biasᵀ · (Ŷ - Y)"]
+
+    E --> F["6. Đánh giá độc lập & Dự đoán mẫu mới
+    • Đối chiếu nghiệm chuẩn scikit-learn (L-BFGS)
+    • Kiểm thử trên 30 mẫu Test (Accuracy 96.67%)
+    • Suy luận trên các mẫu hoa mới (New Data)"]
+```
 
 ##  5. Trực quan hóa kết quả thực nghiệm
 
