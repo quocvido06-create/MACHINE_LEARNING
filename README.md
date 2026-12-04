@@ -3,7 +3,6 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-From%20Scratch-013243?logo=numpy)](https://numpy.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-UCI%20Iris%20%28150%20samples%29-green)](https://archive.ics.uci.edu/ml/datasets/iris)
-[![Accuracy](https://img.shields.io/badge/Test%20Accuracy-96.67%25-brightgreen)](#-6-đánh-giá-chi-tiết-từng-kết-quả)
 
 > **Đồ án môn Học máy (Machine Learning) — Trường Đại học Giao thông Vận tải TP.HCM (UTH)**  
 > Mở rộng mô hình Hồi quy Logistic từ phân loại nhị phân (Sigmoid) sang phân loại đa lớp (Softmax Regression), được cài đặt hoàn toàn từ đầu bằng thư viện **NumPy** trên bộ dữ liệu chuẩn UCI gồm **150 mẫu (`bezdekIris.data`)**, chia thành tập huấn luyện và tập kiểm tra, kèm đối chiếu kết quả với **`scikit-learn`**.
