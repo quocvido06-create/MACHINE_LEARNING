@@ -104,9 +104,9 @@ Bước cập nhật đồng thời toàn bộ ma trận trọng số qua mỗi 
 flowchart LR
     A["1. Dữ liệu gốc UCI<br/>150 mẫu × 4 đặc trưng<br/>50 mẫu mỗi loài"] --> B["2. Chia tập 8:2<br/>SEED = 42<br/>120 Train / 30 Test"]
     B --> C["3. Tiền xử lý ma trận<br/>Z-score (fit trên Train)<br/>Bias = 1 & One-Hot"]
-    C --> D["4. Chọn Learning Rate<br/>5-Fold CV (10 mức lr)<br/>Biên 1.02× ➔ lr = 2"]
+    C --> D["4. Chọn Learning Rate<br/>5-Fold CV (10 mức lr)<br/>Biên 1.02× ➔ lr = thích hợp"]
     D --> E["5. Huấn luyện (300 epochs)<br/>Khởi tạo W = 0 (5×3)<br/>Cập nhật Gradient Descent"]
-    E --> F["6. Đánh giá & Dự đoán<br/>Đối chiếu scikit-learn<br/>Test Acc: 96.67%"]
+    E --> F["6. Đánh giá & Dự đoán<br/>Đối chiếu scikit-learn<br/>"]
 ```
 
 ### 4.2. Vòng lặp huấn luyện Gradient Descent (cập nhật W)
