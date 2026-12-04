@@ -1,4 +1,4 @@
-# 🌸 Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
+#  Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-Pure%20Implementation-013243?logo=numpy)](https://numpy.org/)
@@ -10,7 +10,7 @@
 
 ---
 
-## 📌 Mục Lục
+##  Mục Lục
 1. [Bài toán này đang làm gì?](#-1-bài-toán-này-đang-làm-gì)
 2. [Lý do cấp thiết sử dụng hàm Softmax](#-2-lý-do-cấp-thiết-sử-dụng-hàm-softmax)
 3. [Hàm Softmax & Cơ sở toán học](#-3-hàm-softmax--cơ-sở-toán-học)
@@ -21,7 +21,7 @@
 
 ---
 
-## 🎯 1. Bài toán này đang làm gì?
+##  1. Bài toán này đang làm gì?
 
 Dự án giải quyết bài toán **Phân loại đa lớp có giám sát (Multi-class Supervised Classification)** nhằm nhận diện tự động **3 loài hoa Iris** (*Iris-setosa*, *Iris-versicolor*, *Iris-virginica*) dựa trên 4 thông số đo lường hình thái (đơn vị `cm`):
 * **Sepal Length** (Chiều dài đài hoa)
@@ -35,7 +35,7 @@ Thay vì sử dụng các thư viện học máy đóng gói sẵn như một "h
 
 ---
 
-## 🚨 2. Lý do cấp thiết sử dụng hàm Softmax
+##  2. Lý do cấp thiết sử dụng hàm Softmax
 
 Trong bài thực hành nền tảng với hàm **Sigmoid**, mô hình chỉ giải quyết được bài toán **phân loại nhị phân (2 lớp)** bằng cách xuất ra một xác suất đơn lẻ $p \in (0, 1)$ (lớp còn lại mặc định là $1 - p$). Khi mở rộng sang bài toán phân loại **3 loài hoa Iris**, việc dùng Sigmoid không còn phù hợp vì các lý do cấp thiết sau:
 
@@ -48,7 +48,7 @@ Trong bài thực hành nền tảng với hàm **Sigmoid**, mô hình chỉ gi�
 
 ---
 
-## 🧮 3. Hàm Softmax & Cơ sở toán học
+##  3. Hàm Softmax & Cơ sở toán học
 
 ### 3.1. Định nghĩa hàm Softmax (Chống tràn số học)
 Cho ma trận đầu vào đã chèn cột hằng số $\text{bias} = 1$ là $\mathbf{X}_{\text{bias}} \in \mathbb{R}^{m \times 5}$ và ma trận trọng số $\mathbf{W} \in \mathbb{R}^{5 \times 3}$, điểm số tuyến tính được tính bởi $\mathbf{Z} = \mathbf{X}_{\text{bias}}\mathbf{W}$. Hàm **Softmax** chuyển đổi vector điểm số $\mathbf{z} = [z_0, z_1, z_2]$ của mỗi mẫu hoa thành xác suất thuộc về từng loài $k \in \{0, 1, 2\}$:
@@ -71,7 +71,7 @@ $$\nabla_{\mathbf{W}} J(\mathbf{W}) = \frac{1}{m} \mathbf{X}_{\text{bias}}^{\top
 
 ---
 
-## 🔄 4. Sơ đồ thuật toán (Algorithm Flow)
+##  4. Sơ đồ thuật toán (Algorithm Flow)
 
 Quy trình xử lý dữ liệu, tối ưu siêu tham số và huấn luyện mô hình được thiết kế khép kín theo 6 giai đoạn chuẩn Học máy:
 
@@ -86,7 +86,7 @@ flowchart TD
 
 ---
 
-## 📊 5. Trực quan hóa kết quả thực nghiệm
+##  5. Trực quan hóa kết quả thực nghiệm
 
 > *(Lưu ý: Hãy tải 6 tệp ảnh biểu đồ `.png` lên thư mục `images/` trong repository này để GitHub hiển thị đầy đủ hình ảnh dưới đây)*
 
