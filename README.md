@@ -160,7 +160,7 @@ flowchart TD
 
 ---
 
-### 6.1. Đánh giá quá trình chọn siêu tham số (`lr = 2`)
+### 6.1. Đánh giá quá trình chọn tham số (`lr = 2`)
 * **Kết quả:** Qua 5-Fold Cross-Validation trên tập Train, thuật toán chọn `lr = 2` cho cả mô hình 4 đặc trưng (`Loss CV = 0.084`) và 2 đặc trưng (`Loss CV = 0.090`).
 * **Nhận xét:** Trên tập Train, `lr = 5` cho Loss thấp hơn (`0.048`) vì với số epoch cố định, `lr` lớn tối ưu được "xa" hơn. Tuy nhiên, Loss trên tập Validation tại `lr = 3` và `lr = 5` không thấp hơn đáng kể so với `lr = 2`. Quy tắc biên an toàn chọn `lr` nhỏ nhất thỏa mãn `Loss_CV ≤ 1.02 × Loss_min`, nên chốt `lr = 2`: gần như tốt nhất trên Validation nhưng thận trọng hơn các mức `lr` lớn.
 
