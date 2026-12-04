@@ -104,8 +104,6 @@ flowchart TD
 
 ##  5. Trực quan hóa kết quả thực nghiệm
 
-> *(Lưu ý: Hãy tải 6 tệp ảnh biểu đồ `.png` lên thư mục `images/` trong repository này để GitHub hiển thị đầy đủ hình ảnh dưới đây)*
-
 ### 5.1. Tối ưu tốc độ học (`5-Fold CV`) & So sánh quỹ đạo hội tụ với `scikit-learn`
 | Chọn Learning Rate qua 5-Fold CV | Quỹ đạo hội tụ 10 mức `lr` vs `scikit-learn` |
 | :---: | :---: |
