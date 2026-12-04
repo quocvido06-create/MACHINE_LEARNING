@@ -96,33 +96,8 @@ Bước cập nhật đồng thời toàn bộ ma trận trọng số qua mỗi 
 ```
 
 ### 3.4. Sơ đồ cập nhật ma trận W trong một epoch (nhánh `4F`, tập Train $`m = 120`$)
+<img width="1840" height="1500" alt="softmax_update_W" src="https://github.com/user-attachments/assets/20523165-3c96-4b7d-b68b-866b63de704c" />
 
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "nodeSpacing": 40, "rankSpacing": 45}}}%%
-flowchart TD
-    X["X_bias<br/>kích thước 120 × 5"]
-    W["W hiện tại<br/>kích thước 5 × 3"]
-    Y["Y (One-Hot)<br/>kích thước 120 × 3"]
-    Z["Z = X_bias · W<br/>kích thước 120 × 3"]
-    P["Ŷ = softmax(Z)<br/>kích thước 120 × 3"]
-    D["Sai số: Ŷ − Y<br/>kích thước 120 × 3"]
-    G["Gradient:<br/>∇J = (1/m) · X_biasᵀ · (Ŷ − Y)<br/>(5×120) · (120×3) = 5 × 3"]
-    N["W mới = W − lr · ∇J<br/>kích thước 5 × 3"]
-
-    X --> Z
-    W --> Z
-    Z --> P
-    P --> D
-    Y --> D
-    D --> G
-    X -. "dùng lại X_bias" .-> G
-    G --> N
-    W -. "trừ đi lr · ∇J" .-> N
-```
-
-> Ma trận $`\mathbf{W}`$ mới (5 × 3) có đúng kích thước của $`\mathbf{W}`$ cũ nên được dùng làm đầu vào cho epoch kế tiếp. Mỗi cột của $`\mathbf{W}`$ ứng với một loài hoa, mỗi hàng ứng với một đặc trưng (hàng đầu là bias).
-
----
 
 ## 🔄 4. Sơ đồ thuật toán (Algorithm Flow)
 
