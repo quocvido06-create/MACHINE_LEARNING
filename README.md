@@ -1,4 +1,4 @@
-#  Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
+#  Phân Loại 3 Loài Hoa Iris Bằng Logistic Regression (Từ Đầu Với NumPy)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-Pure%20Implementation-013243?logo=numpy)](https://numpy.org/)
