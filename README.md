@@ -145,7 +145,7 @@ flowchart TD
     N1 --> N2 --> N3 --> N4 --> N5
 ```
 
-## 📊 5. Trực quan hóa kết quả thực nghiệm
+##  5. Trực quan hóa kết quả thực nghiệm
 
 ### 5.1. Tối ưu tốc độ học (`5-Fold CV`) & So sánh quỹ đạo hội tụ với `scikit-learn`
 | Chọn Learning Rate qua 5-Fold CV | Quỹ đạo hội tụ 10 mức `lr` vs `scikit-learn` |
@@ -202,7 +202,7 @@ Sử dụng lại đúng tham số $(\mu, \sigma)$ từ 120 mẫu Train và ma t
 
 ---
 
-## 💻 7. Cấu trúc thư mục & Hướng dẫn chạy
+##  7. Cấu trúc thư mục & Hướng dẫn chạy
 
 ```text
 MACHINE_LEARNING/
