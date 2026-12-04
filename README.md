@@ -69,7 +69,7 @@ Hàm **Softmax** chuyển vector điểm số $`\mathbf{z} = [z_0, z_1, z_2]`$ c
 P(y = k \mid \mathbf{x}) = \frac{e^{\,z_k - \max(\mathbf{z})}}{\sum_{j=0}^{2} e^{\,z_j - \max(\mathbf{z})}}
 ```
 
-> **Kỹ thuật ổn định số học:** Trừ đi $`\max(\mathbf{z})`$ trên từng hàng trước khi tính lũy thừa giúp số mũ luôn $`\le 0`$, loại bỏ nguy cơ tràn số (`Overflow` / `NaN`) mà không làm thay đổi giá trị xác suất, vì tử và mẫu cùng được nhân với $`e^{-\max(\mathbf{z})}`$. Phần tử lớn nhất luôn cho $`e^{0} = 1`$ nên mẫu số không bao giờ bằng 0.
+## Kỹ thuật ổn định số học:** Trừ đi $`\max(\mathbf{z})`$ trên từng hàng trước khi tính lũy thừa giúp số mũ luôn $`\le 0`$, loại bỏ nguy cơ tràn số (`Overflow` / `NaN`) mà không làm thay đổi giá trị xác suất, vì tử và mẫu cùng được nhân với $`e^{-\max(\mathbf{z})}`$. Phần tử lớn nhất luôn cho $`e^{0} = 1`$ nên mẫu số không bao giờ bằng 0.
 
 ### 3.2. Hàm mất mát Categorical Cross-Entropy
 
