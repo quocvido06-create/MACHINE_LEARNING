@@ -1,5 +1,5 @@
  Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
-
+> Tài liệu tham khảo lý thuyết: [Bài 13: Softmax Regression — Machine Learning cơ bản (Vũ Hữu Tiệp)](https://machinelearningcoban.com/2017/02/17/softmax/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-From%20Scratch-013243?logo=numpy)](https://numpy.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-UCI%20Iris%20%28150%20samples%29-green)](https://archive.ics.uci.edu/ml/datasets/iris)
