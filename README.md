@@ -1,8 +1,8 @@
  Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
-> Tài liệu tham khảo lý thuyết: [Bài 13: Softmax Regression — Machine Learning cơ bản (Vũ Hữu Tiệp)](https://machinelearningcoban.com/2017/02/17/softmax/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-From%20Scratch-013243?logo=numpy)](https://numpy.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-UCI%20Iris%20%28150%20samples%29-green)](https://archive.ics.uci.edu/ml/datasets/iris)
+> Tài liệu tham khảo lý thuyết: [Bài 13: Softmax Regression — Machine Learning cơ bản (Vũ Hữu Tiệp)](https://machinelearningcoban.com/2017/02/17/softmax/)
 
 > **Đồ án môn Học máy (Machine Learning) — Trường Đại học Giao thông Vận tải TP.HCM (UTH)**  
 > Mở rộng mô hình Hồi quy Logistic từ phân loại nhị phân (Sigmoid) sang phân loại đa lớp (Softmax Regression), được cài đặt hoàn toàn từ đầu bằng thư viện **NumPy** trên bộ dữ liệu chuẩn UCI gồm **150 mẫu (`bezdekIris.data`)**, chia thành tập huấn luyện và tập kiểm tra, kèm đối chiếu kết quả với **`scikit-learn`**.
