@@ -51,40 +51,127 @@ Trong bài thực hành nền tảng với hàm **Sigmoid**, mô hình trực ti
 ## 🧮 3. Hàm Softmax & Cơ sở toán học
 
 ### 3.1. Định nghĩa hàm Softmax (Chống tràn số học)
-Cho ma trận đầu vào đã chèn cột hằng số $\text{bias} = 1$ là $\mathbf{X}_{\text{bias}} \in \mathbb{R}^{m \times (n+1)}$ và ma trận trọng số $\mathbf{W} \in \mathbb{R}^{(n+1) \times 3}$, trong đó $n$ là số đặc trưng ($n = 4$ ở nhánh `4F`, tức kích thước $m \times 5$ và $5 \times 3$; $n = 2$ ở nhánh `2F`, tức $m \times 3$ và $3 \times 3$). Điểm số tuyến tính được tính bởi $\mathbf{Z} = \mathbf{X}_{\text{bias}}\mathbf{W}$. Hàm **Softmax** chuyển đổi vector điểm số $\mathbf{z} = [z_0, z_1, z_2]$ của mỗi mẫu hoa thành xác suất thuộc về từng loài $k \in \{0, 1, 2\}$:
 
-$$P(y = k \mid \mathbf{x}) = \frac{e^{z_k - \max(\mathbf{z})}}{\sum_{j=0}^{2} e^{z_j - \max(\mathbf{z})}}$$
+Cho ma trận đầu vào đã chèn cột hằng số bias = 1 là $`\mathbf{X}_{\text{bias}} \in \mathbb{R}^{m \times (n+1)}`$ và ma trận trọng số $`\mathbf{W} \in \mathbb{R}^{(n+1) \times 3}`$, trong đó $`n`$ là số đặc trưng:
 
-> **Kỹ thuật ổn định số học:** Trừ đi $\max(\mathbf{z})$ trên từng hàng trước khi tính lũy thừa giúp số mũ luôn $\le 0$, loại bỏ nguy cơ tràn số (`Overflow` / `NaN`) mà không làm thay đổi giá trị xác suất, vì tử và mẫu cùng được nhân với $e^{-\max(\mathbf{z})}$. Phần tử lớn nhất luôn cho $e^0 = 1$ nên mẫu số không bao giờ bằng 0.
+* Nhánh `4F`: $`n = 4`$, tức $`\mathbf{X}_{\text{bias}}`$ có kích thước $`m \times 5`$ và $`\mathbf{W}`$ có kích thước $`5 \times 3`$.
+* Nhánh `2F`: $`n = 2`$, tức $`m \times 3`$ và $`3 \times 3`$.
+
+Điểm số tuyến tính được tính bởi:
+
+```math
+\mathbf{Z} = \mathbf{X}_{\text{bias}} \, \mathbf{W}
+```
+
+Hàm **Softmax** chuyển vector điểm số $`\mathbf{z} = [z_0, z_1, z_2]`$ của mỗi mẫu hoa thành xác suất thuộc về từng loài $`k \in \{0, 1, 2\}`$:
+
+```math
+P(y = k \mid \mathbf{x}) = \frac{e^{\,z_k - \max(\mathbf{z})}}{\sum_{j=0}^{2} e^{\,z_j - \max(\mathbf{z})}}
+```
+
+> **Kỹ thuật ổn định số học:** Trừ đi $`\max(\mathbf{z})`$ trên từng hàng trước khi tính lũy thừa giúp số mũ luôn $`\le 0`$, loại bỏ nguy cơ tràn số (`Overflow` / `NaN`) mà không làm thay đổi giá trị xác suất, vì tử và mẫu cùng được nhân với $`e^{-\max(\mathbf{z})}`$. Phần tử lớn nhất luôn cho $`e^{0} = 1`$ nên mẫu số không bao giờ bằng 0.
 
 ### 3.2. Hàm mất mát Categorical Cross-Entropy
-Đo lường sự sai lệch giữa ma trận nhãn thực tế mã hóa One-Hot $\mathbf{Y} \in \{0, 1\}^{m \times 3}$ và ma trận xác suất dự đoán $\hat{\mathbf{Y}}$:
 
-$$J(\mathbf{W}) = -\frac{1}{m} \sum_{i=1}^{m} \sum_{k=0}^{2} y_{ik} \ln(\hat{y}_{ik} + \epsilon), \qquad (\epsilon = 10^{-15})$$
+Đo lường sự sai lệch giữa ma trận nhãn thực tế mã hóa One-Hot $`\mathbf{Y} \in \{0, 1\}^{m \times 3}`$ và ma trận xác suất dự đoán $`\hat{\mathbf{Y}}`$:
 
-* Tại điểm khởi tạo $\mathbf{W} = \mathbf{0}$, xác suất dự đoán chia đều $\frac{1}{3}$ cho cả 3 loài nên hàm mất mát xuất phát tại $J(\mathbf{0}) = -\ln\left(\frac{1}{3}\right) \approx \mathbf{1.0986}$.
+```math
+J(\mathbf{W}) = -\frac{1}{m} \sum_{i=1}^{m} \sum_{k=0}^{2} y_{ik} \, \ln\left(\hat{y}_{ik} + \epsilon\right), \qquad \epsilon = 10^{-15}
+```
+
+* Tại điểm khởi tạo $`\mathbf{W} = \mathbf{0}`$, xác suất dự đoán chia đều $`\frac{1}{3}`$ cho cả 3 loài nên hàm mất mát xuất phát tại $`J(\mathbf{0}) = -\ln\left(\frac{1}{3}\right) \approx 1.0986`$.
 
 ### 3.3. Quy tắc cập nhật Gradient Descent
-Đạo hàm riêng của hàm mất mát theo ma trận trọng số $\mathbf{W}$ và bước cập nhật đồng thời qua mỗi epoch:
 
-$$\nabla_{\mathbf{W}} J(\mathbf{W}) = \frac{1}{m} \mathbf{X}_{\text{bias}}^{\top} (\hat{\mathbf{Y}} - \mathbf{Y}), \qquad \mathbf{W} \leftarrow \mathbf{W} - \eta \, \nabla_{\mathbf{W}} J(\mathbf{W})$$
+Đạo hàm riêng của hàm mất mát theo ma trận trọng số $`\mathbf{W}`$:
+
+```math
+\nabla_{\mathbf{W}} J(\mathbf{W}) = \frac{1}{m} \, \mathbf{X}_{\text{bias}}^{\top} \left(\hat{\mathbf{Y}} - \mathbf{Y}\right)
+```
+
+Bước cập nhật đồng thời toàn bộ ma trận trọng số qua mỗi epoch, với $`\eta`$ là learning rate (`lr`):
+
+```math
+\mathbf{W} \leftarrow \mathbf{W} - \eta \; \nabla_{\mathbf{W}} J(\mathbf{W})
+```
+
+### 3.4. Sơ đồ cập nhật ma trận W trong một epoch (nhánh `4F`, tập Train $`m = 120`$)
+
+```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "nodeSpacing": 40, "rankSpacing": 45}}}%%
+flowchart TD
+    X["X_bias<br/>kích thước 120 × 5"]
+    W["W hiện tại<br/>kích thước 5 × 3"]
+    Y["Y (One-Hot)<br/>kích thước 120 × 3"]
+    Z["Z = X_bias · W<br/>kích thước 120 × 3"]
+    P["Ŷ = softmax(Z)<br/>kích thước 120 × 3"]
+    D["Sai số: Ŷ − Y<br/>kích thước 120 × 3"]
+    G["Gradient:<br/>∇J = (1/m) · X_biasᵀ · (Ŷ − Y)<br/>(5×120) · (120×3) = 5 × 3"]
+    N["W mới = W − lr · ∇J<br/>kích thước 5 × 3"]
+
+    X --> Z
+    W --> Z
+    Z --> P
+    P --> D
+    Y --> D
+    D --> G
+    X -. "dùng lại X_bias" .-> G
+    G --> N
+    W -. "trừ đi lr · ∇J" .-> N
+```
+
+> Ma trận $`\mathbf{W}`$ mới (5 × 3) có đúng kích thước của $`\mathbf{W}`$ cũ nên được dùng làm đầu vào cho epoch kế tiếp. Mỗi cột của $`\mathbf{W}`$ ứng với một loài hoa, mỗi hàng ứng với một đặc trưng (hàng đầu là bias).
 
 ---
 
 ## 🔄 4. Sơ đồ thuật toán (Algorithm Flow)
 
-Quy trình xử lý dữ liệu, tối ưu siêu tham số và huấn luyện mô hình được thiết kế khép kín theo 6 giai đoạn chuẩn Học máy:
+### 4.1. Quy trình tổng thể 6 giai đoạn
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "nodeSpacing": 40, "rankSpacing": 50}}}%%
 flowchart TD
-    A["1. Dữ liệu gốc UCI (150 mẫu × 4 đặc trưng)<br/>Setosa (50) | Versicolor (50) | Virginica (50)"] --> B["2. Chia tập phân tầng 8:2 (SEED = 42)<br/>120 mẫu Train (40/loài) & 30 mẫu Test (10/loài)"]
-    B --> C["3. Tiền xử lý ma trận (Chống rò rỉ dữ liệu)<br/>• Chuẩn hóa Z-score: Fit (μ, σ) chỉ trên Train<br/>• Chèn cột bias = 1 → X_bias (120×5, nhánh 4F)<br/>• Mã hóa nhãn One-Hot → Y (120×3)"]
-    C --> D["4. Chọn Learning Rate bằng 5-Fold CV<br/>• Quét 10 mức lr ∈ {0.01 ... 5} (300 epochs)<br/>• Biên an toàn 1.02× → Chốt lr = 2"]
-    D --> E["5. Vòng lặp huấn luyện Gradient Descent (300 epochs)<br/>[Khởi tạo W = 0] → [Z = X_bias·W] → [Ŷ = softmax(Z)]<br/>→ [Tính Loss J(W)] → [W ← W - lr·∇J(W)]"]
-    E --> F["6. Đánh giá độc lập & Dự đoán mẫu mới<br/>• Đối chiếu nghiệm với scikit-learn (L-BFGS)<br/>• Đánh giá trên 30 mẫu Test & Suy luận New Data"]
+    A["1. Dữ liệu gốc UCI<br/>150 mẫu × 4 đặc trưng<br/>Setosa 50 | Versicolor 50 | Virginica 50"]
+    B["2. Chia tập phân tầng 8:2<br/>SEED = 42<br/>Train 120 mẫu (40 mỗi loài)<br/>Test 30 mẫu (10 mỗi loài)"]
+    C["3. Tiền xử lý<br/>Z-score: fit μ, σ chỉ trên Train<br/>Chèn cột bias = 1<br/>One-Hot nhãn → Y"]
+    D["4. Chọn Learning Rate<br/>5-Fold CV, 10 mức lr<br/>từ 0.01 đến 5, 300 epochs<br/>Biên an toàn 1.02× → lr = 2"]
+    E["5. Huấn luyện Gradient Descent<br/>300 epochs<br/>(xem sơ đồ 4.2 bên dưới)"]
+    F["6. Đánh giá và dự đoán<br/>Đối chiếu scikit-learn<br/>Đánh giá trên 30 mẫu Test<br/>Suy luận mẫu mới"]
+
+    A --> B --> C --> D --> E --> F
 ```
 
----
+### 4.2. Vòng lặp huấn luyện Gradient Descent (cập nhật W)
+
+```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "nodeSpacing": 40, "rankSpacing": 50}}}%%
+flowchart TD
+    S(["Bắt đầu<br/>Khởi tạo W = 0<br/>epoch = 1"])
+    F["Bước 1: Lan truyền thẳng<br/>Z = X_bias · W<br/>Ŷ = softmax(Z)"]
+    L["Bước 2: Tính hàm mất mát<br/>J(W) = −(1/m) ΣΣ y · ln(ŷ + ε)"]
+    G["Bước 3: Tính gradient<br/>∇J = (1/m) · X_biasᵀ · (Ŷ − Y)"]
+    U["Bước 4: Cập nhật đồng thời<br/>W ← W − lr · ∇J"]
+    C{"epoch &lt; 300 ?"}
+    E(["Kết thúc<br/>Dự đoán nhãn: argmax(Ŷ)"])
+
+    S --> F --> L --> G --> U --> C
+    C -- "Có: epoch = epoch + 1" --> F
+    C -- "Không" --> E
+```
+
+### 4.3. Quy trình suy luận trên mẫu mới
+
+```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "nodeSpacing": 40, "rankSpacing": 45}}}%%
+flowchart TD
+    N1["Nhập mẫu mới X_new"]
+    N2["Chuẩn hóa Z-score<br/>dùng μ, σ của tập Train"]
+    N3["Chèn cột bias = 1"]
+    N4["Tính xác suất<br/>P = softmax(X_bias · W)"]
+    N5["Chọn loài: argmax(P)"]
+
+    N1 --> N2 --> N3 --> N4 --> N5
+```
 
 ## 📊 5. Trực quan hóa kết quả thực nghiệm
 
