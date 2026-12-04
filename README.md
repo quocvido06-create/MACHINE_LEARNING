@@ -47,7 +47,8 @@ Trong bài thực hành nền tảng với hàm **Sigmoid**, mô hình trực ti
 | **Khả năng tối ưu hóa** | Kết hợp với Binary Cross-Entropy. | Kết hợp tự nhiên với **Categorical Cross-Entropy**, tạo hàm mất mát lồi, trơn, có gradient gọn $\frac{1}{m}\mathbf{X}_{\text{bias}}^{\top}(\hat{\mathbf{Y}} - \mathbf{Y})$. |
 
 ---
-           <img width="940" height="432" alt="image" src="https://github.com/user-attachments/assets/a3fe6d4e-64a4-432c-99c4-cc5bf8bece24" />
+          
+   <img width="940" height="432" alt="image" src="https://github.com/user-attachments/assets/a3fe6d4e-64a4-432c-99c4-cc5bf8bece24" />
 
 
 ##  3. Hàm Softmax & Cơ sở toán học
