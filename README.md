@@ -76,30 +76,31 @@ $$\nabla_{\mathbf{W}} J(\mathbf{W}) = \frac{1}{m} \mathbf{X}_{\text{bias}}^{\top
 Quy trình xử lý dữ liệu, tối ưu siêu tham số và huấn luyện mô hình được thiết kế khép kín theo 6 giai đoạn chuẩn Học máy:
 
 ```mermaid
+%%{init: {'flowchart': {'wrappingWidth': 600}}}%%
 flowchart TD
-    A["1. Dữ liệu gốc UCI (bezdekIris.data)
+    A["`1. **Dữ liệu gốc UCI** (bezdekIris.data)
     150 mẫu × 4 đặc trưng hình thái
-    Setosa (50) | Versicolor (50) | Virginica (50)"] --> B["2. Chia tập phân tầng 8:2 (SEED = 42)
-    120 mẫu Train (40/loài) & 30 mẫu Test (10/loài)"]
+    Setosa (50) | Versicolor (50) | Virginica (50)`"] --> B["`2. **Chia tập phân tầng 8:2** (SEED = 42)
+    120 mẫu Train (40/loài) & 30 mẫu Test (10/loài)`"]
 
-    B --> C["3. Tiền xử lý ma trận (Chống rò rỉ dữ liệu)
+    B --> C["`3. **Tiền xử lý ma trận** (Chống rò rỉ dữ liệu)
     • Chuẩn hóa Z-score: Fit (μ, σ) chỉ trên Train
     • Chèn cột bias = 1 → X_bias (120 × 5)
-    • Mã hóa One-Hot → Y (120 × 3)"]
+    • Mã hóa One-Hot → Y (120 × 3)`"]
 
-    C --> D["4. Tìm Learning Rate bằng 5-Fold CV
+    C --> D["`4. **Tìm Learning Rate bằng 5-Fold CV**
     • Quét 10 mức lr ∈ {0.01 ... 5} trong 300 epochs
-    • Quy tắc biên an toàn 1.02× → Chốt lr = 2"]
+    • Quy tắc biên an toàn 1.02× → Chốt lr = 2`"]
 
-    D --> E["5. Huấn luyện Gradient Descent (300 epochs)
+    D --> E["`5. **Huấn luyện Gradient Descent** (300 epochs)
     • Khởi tạo ma trận trọng số W = 0 (5 × 3)
     • Lan truyền thẳng: Ŷ = softmax(X_bias · W)
-    • Cập nhật: W ← W - lr · (1/m) · X_biasᵀ · (Ŷ - Y)"]
+    • Cập nhật: W ← W - lr · (1/m) · X_biasᵀ · (Ŷ - Y)`"]
 
-    E --> F["6. Đánh giá độc lập & Dự đoán mẫu mới
+    E --> F["`6. **Đánh giá độc lập & Dự đoán mẫu mới**
     • Đối chiếu nghiệm chuẩn scikit-learn (L-BFGS)
     • Kiểm thử trên 30 mẫu Test (Accuracy 96.67%)
-    • Suy luận trên các mẫu hoa mới (New Data)"]
+    • Suy luận trên các mẫu hoa mới (New Data)`"]
 ```
 
 ##  5. Trực quan hóa kết quả thực nghiệm
