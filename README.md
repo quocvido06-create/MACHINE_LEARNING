@@ -1,4 +1,4 @@
-# 🌸 Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
+<img width="2574" height="940" alt="softmax_150_chart5_lr_curves" src="https://github.com/user-attachments/assets/de5120f1-724b-411d-982b-19ec15bb398c" /># 🌸 Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-From%20Scratch-013243?logo=numpy)](https://numpy.org/)
@@ -95,9 +95,6 @@ Bước cập nhật đồng thời toàn bộ ma trận trọng số qua mỗi 
 \mathbf{W} \leftarrow \mathbf{W} - \eta \; \nabla_{\mathbf{W}} J(\mathbf{W})
 ```
 
-### 3.4. Sơ đồ cập nhật ma trận W trong một epoch (nhánh `4F`, tập Train $`m = 120`$)
-<img width="1840" height="1500" alt="softmax_update_W" src="https://github.com/user-attachments/assets/20523165-3c96-4b7d-b68b-866b63de704c" />
-
 
 ## 🔄 4. Sơ đồ thuật toán (Algorithm Flow)
 
@@ -153,17 +150,17 @@ flowchart TD
 ### 5.1. Tối ưu tốc độ học (`5-Fold CV`) & So sánh quỹ đạo hội tụ với `scikit-learn`
 | Chọn Learning Rate qua 5-Fold CV | Quỹ đạo hội tụ 10 mức `lr` vs `scikit-learn` |
 | :---: | :---: |
-| ![Chọn Learning Rate](images/softmax_150_chart4_lr.png) | ![So sánh LR Curves](images/softmax_150_chart5_lr_curves.png) |
+| ![Chọn Learning Rate]<img width="1357" height="953" alt="softmax_150_chart4_lr" src="https://github.com/user-attachments/assets/5da66b8d-4116-408a-9513-2129d43bc464" />| ![So sánh LR Curves]<img width="2574" height="940" alt="softmax_150_chart5_lr_curves" src="https://github.com/user-attachments/assets/fcd00b24-fa42-4469-8bd5-175fdfa00a7b" />|
 
 ### 5.2. Đường cong giảm hàm mất mát & Không gian vùng quyết định 2D
 | Giảm hàm mất mát qua 300 Epochs | Vùng quyết định 3 loài (2 đặc trưng cánh hoa) |
 | :---: | :---: |
-| ![Đường cong Loss](images/softmax_150_chart2_loss.png) | ![Vùng quyết định 2D](images/softmax_150_chart1_regions.png) |
+| ![Đường cong Loss]<img width="1314" height="951" alt="softmax_150_chart2_loss" src="https://github.com/user-attachments/assets/25217aa9-0661-45ee-bf1a-a08eed16880d" />| ![Vùng quyết định 2D]<img width="1316" height="1030" alt="softmax_150_chart1_regions" src="https://github.com/user-attachments/assets/a210f87d-2e8e-420d-b113-e6247246cb8f" />|
 
 ### 5.3. Ma trận nhầm lẫn & Tổng hợp các chỉ số đánh giá trên tập Test (30 mẫu)
 | Ma trận nhầm lẫn ($3 \times 3$) | Tổng hợp Accuracy, Precision, Recall, F1-score |
 | :---: | :---: |
-| ![Ma trận nhầm lẫn](images/softmax_150_chart3_cm.png) | ![Chỉ số đánh giá](images/softmax_150_chart6_metrics.png) |
+| ![Ma trận nhầm lẫn]<img width="1108" height="953" alt="softmax_150_chart3_cm" src="https://github.com/user-attachments/assets/c6eefd67-084d-4ab6-a495-80d6e77e06fc" />| ![Chỉ số đánh giá] <img width="2475" height="1006" alt="softmax_150_chart6_metrics" src="https://github.com/user-attachments/assets/8b09d703-1e2b-440a-8483-351e48fa6611" />|
 
 ---
 
