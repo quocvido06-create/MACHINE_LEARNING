@@ -1,4 +1,4 @@
-<img width="2574" height="940" alt="softmax_150_chart5_lr_curves" src="https://github.com/user-attachments/assets/de5120f1-724b-411d-982b-19ec15bb398c" /># 🌸 Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
+ Phân Loại 3 Loài Hoa Iris Bằng Softmax Regression (Từ Đầu Với NumPy)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-From%20Scratch-013243?logo=numpy)](https://numpy.org/)
@@ -10,7 +10,7 @@
 
 ---
 
-## 📌 Mục Lục
+##  Mục Lục
 1. [Bài toán này đang làm gì?](#-1-bài-toán-này-đang-làm-gì)
 2. [Lý do cấp thiết sử dụng hàm Softmax](#-2-lý-do-cấp-thiết-sử-dụng-hàm-softmax)
 3. [Hàm Softmax & Cơ sở toán học](#-3-hàm-softmax--cơ-sở-toán-học)
@@ -21,7 +21,7 @@
 
 ---
 
-## 🎯 1. Bài toán này đang làm gì?
+##  1. Bài toán này đang làm gì?
 
 Dự án giải quyết bài toán **Phân loại đa lớp có giám sát (Multi-class Supervised Classification)** nhằm nhận diện tự động **3 loài hoa Iris** (*Iris-setosa*, *Iris-versicolor*, *Iris-virginica*) dựa trên 4 thông số đo lường hình thái (đơn vị `cm`):
 * **Sepal Length** (Chiều dài đài hoa)
@@ -35,7 +35,7 @@ Thay vì dùng các thư viện học máy đóng gói sẵn như một "hộp �
 
 ---
 
-## 🚨 2. Lý do cấp thiết sử dụng hàm Softmax
+##  2. Lý do cấp thiết sử dụng hàm Softmax
 
 Trong bài thực hành nền tảng với hàm **Sigmoid**, mô hình trực tiếp chỉ giải quyết được bài toán **phân loại nhị phân (2 lớp)** bằng cách xuất ra một xác suất đơn lẻ $p \in (0, 1)$ (lớp còn lại mặc định là $1 - p$). Khi mở rộng sang bài toán phân loại **3 loài hoa Iris**, việc dùng Sigmoid không còn phù hợp vì các lý do sau:
 
@@ -48,7 +48,7 @@ Trong bài thực hành nền tảng với hàm **Sigmoid**, mô hình trực ti
 
 ---
 
-## 🧮 3. Hàm Softmax & Cơ sở toán học
+##  3. Hàm Softmax & Cơ sở toán học
 
 ### 3.1. Định nghĩa hàm Softmax (Chống tràn số học)
 
@@ -96,7 +96,7 @@ Bước cập nhật đồng thời toàn bộ ma trận trọng số qua mỗi 
 ```
 
 
-## 🔄 4. Sơ đồ thuật toán (Algorithm Flow)
+##  4. Sơ đồ thuật toán (Algorithm Flow)
 
 ### 4.1. Quy trình tổng thể 6 giai đoạn
 
